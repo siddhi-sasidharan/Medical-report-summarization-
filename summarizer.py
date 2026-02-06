@@ -5,7 +5,11 @@ import pdfplumber
 from transformers import pipeline
 
 # Load BART summarization model
-summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
+summarizer = pipeline(
+    task="summarization",
+    model="facebook/bart-large-cnn",
+    framework="pt"
+)
 
 # Initialize EasyOCR reader for images
 reader = easyocr.Reader(['en'])
@@ -49,3 +53,4 @@ def summarize_image(file):
     if extracted_text.strip() == "":
         return "Could not extract text from the image."
     return summarize_text(extracted_text)
+
