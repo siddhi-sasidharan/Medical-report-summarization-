@@ -1,0 +1,7 @@
+transformers
+torch
+streamlit
+nltk
+pdfplumber
+fpdf
+easyocr
